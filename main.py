@@ -19,7 +19,11 @@ MAX_CHARS = 280
 def main() -> None:
     text = ENTRY.strip()
     assert 1 <= len(text) <= MAX_CHARS, f"entry is {len(text)} chars, gate is 1-{MAX_CHARS}"
-    assert text.count(".") == 1, "entry must be exactly one sentence"
+    # One sentence: no mid-text sentence break (". " never occurs) and it
+    # ends with a full stop. ("3 a.m." contains periods, so a raw count of
+    # "." would miscount it.)
+    assert ". " not in text, "entry must be exactly one sentence"
+    assert text.endswith("."), "entry must end with a full stop"
     assert text.startswith("Dear diary:"), "entry must read as a diary line"
     # Machine-eyed specifics: a quoted phrase, a time, and a stolen credit.
     for token in ("'just quickly'", "3 a.m.", "his idea"):
